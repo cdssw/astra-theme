@@ -1,0 +1,23 @@
+{
+  // 1) 외부 스텁 경로(현재 설정 유지)
+  "intelephense.environment.includePaths": [
+    "vendor/php-stubs/wordpress-stubs"
+  ],
+
+  // 3) 파일 크기 제한을 늘려 큰 스텁 파일도 인덱싱되게
+  "intelephense.files.maxSize": 10000000,   // 10 MB
+
+  // 4) vendor를 제외 목록에서 제거(중요)
+  "intelephense.files.exclude": [
+    "**/.git/**",
+    "**/.svn/**",
+    "**/.hg/**",
+    "**/CVS/**",
+    "**/.DS_Store/**",
+    "**/node_modules/**"
+  ],
+
+  // 5) 기본 설정 유지
+  "intelephense.files.associations": ["**/*.php"],
+  "intelephense.environment.phpVersion": "8.2"
+}

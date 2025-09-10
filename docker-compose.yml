@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always
+    ports:
+      - "127.0.0.1:3306:3306" # 로컬 전용 바인딩
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      TZ: Asia/Seoul
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db-init:/docker-entrypoint-initdb.d # 각 사이트 DB/권한 생성 스크립트
+    healthcheck:
+      test:
+        ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p1234"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  wordpress-ground:
+    image: wordpress:latest
+    container_name: wordpress-ground
+    restart: always
+    ports:
+      - "8080:80" # http://localhost:8080
+    environment:
+      WORDPRESS_DB_HOST: mysql:3306
+      WORDPRESS_DB_USER: admin
+      WORDPRESS_DB_PASSWORD: admin
+      WORDPRESS_DB_NAME: wp_ground
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_MEMORY_LIMIT', '256M');
+    volumes:
+      - wp_ground_data:/var/www/html
+      - ./themes/astra-custom:/var/www/html/wp-content/themes/astra-custom
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  wp_ground_data:
