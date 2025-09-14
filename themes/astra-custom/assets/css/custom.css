@@ -16,6 +16,10 @@
     font-size: 0.8rem;
 }
 
+.wp-block-group {
+  border-radius: 5px;
+}
+
 #secondary .wp-block-group h2 {
     margin-bottom: 0;
     background: var(--header); color:#fff;;
