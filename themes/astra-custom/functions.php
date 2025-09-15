@@ -175,3 +175,31 @@ function parang_render_related_posts_custom()
     echo '  </div>'; // .parang-related-posts-wrapper
     echo '</div>';   // .parang-related-posts
 }
+
+// 목록/아카이브 발췌 길이(단어 수) 조정
+add_filter('excerpt_length', function ($length) {
+    return 24; // 원하는 단어 수로 변경(예: 18~28 권장)
+}, 999);
+
+// 발췌 말줄임 기호(… 등) 변경
+add_filter('excerpt_more', function ($more) {
+    return '…';
+}, 999);
+
+/* 1-A) Astra 3.x 계열에서 자주 쓰이는 훅 */
+add_filter('astra_pagination_args', function ($args) {
+    $args['mid_size']  = 1;
+    $args['end_size']  = 1;
+    $args['prev_next'] = true;
+    return $args;
+}, 99);
+
+/* 1-B) Astra 일부 템플릿에서 쓰는 래퍼 훅(존재 시만 동작) */
+add_filter('astra_pagination_markup_args', function ($args) {
+    if (isset($args['args']) && is_array($args['args'])) {
+        $args['args']['mid_size']  = 1;
+        $args['args']['end_size']  = 1;
+        $args['args']['prev_next'] = true;
+    }
+    return $args;
+}, 99);

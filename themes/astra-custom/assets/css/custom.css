@@ -3,6 +3,33 @@
   --related-post: #a8adb4;
 }
 
+/* astra-custom: 기본 본문 폰트/크기/행간 */
+html, body{
+  font-family: "Pretendard", "Noto Sans KR", Apple SD Gothic Neo, "Malgun Gothic", sans-serif;
+  font-size: 1.12em;   /* 사이트 전역 기본 크기 */
+}
+
+/* 아스트라 본문 영역 보정: 상속값(1.12em)을 유지 */
+.entry-content,
+.ast-single-post .entry-content,
+.ast-page-builder-template .entry-content{
+  font-size: 1em;
+  line-height: 1.7;
+}
+
+/* 제목 대비(선택) */
+.entry-content h1{ font-size: 2em; line-height: 1.2; }
+.entry-content h2{ font-size: 1.6em; line-height: 1.3; }
+.entry-content h3{ font-size: 1.3em; line-height: 1.35; }
+
+/* 에디터(블록) 미리보기 폰트/크기 동기화 */
+.editor-styles-wrapper{
+  font-family: "Pretendard", "Noto Sans KR", Apple SD Gothic Neo, "Malgun Gothic", sans-serif;
+  font-size: 1.12em;
+  line-height: 1.6;
+}
+
+
 .ast-separate-container.ast-right-sidebar #primary {
     margin: 2em 0;
 }
@@ -301,6 +328,47 @@ body.archive .ast-archive-description, .search .ast-container section.ast-archiv
   border-radius: 3px; /* 본문과 동일 라운드 값 맞추세요 */
 }
 
+.ast-pagination .page-numbers {
+  height: inherit;
+}
+
+/* 부모: .nav-links (한 줄 유지, 수직 중앙) */
+.navigation.pagination .nav-links{
+  display: flex;
+  align-items: center;
+  justify-content: center;  /* 숫자 중앙 기준 */
+  gap: 8px;
+  flex-wrap: nowrap;       /* 줄바꿈 방지 */
+}
 
 
+/* 현재 페이지 배경 가로폭 확장 */
+.navigation.pagination .nav-links > .page-numbers.current{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;           /* 버튼 높이 */
+  padding: 0 14px;        /* 좌우 여백(가로폭 넓히는 핵심) */
+  line-height: 1;
+}
 
+/* 혹시 이전/다음에 자동 마진이 있었다면 제거 */
+.navigation.pagination .nav-links > .prev.page-numbers,
+.navigation.pagination .nav-links > .next.page-numbers{
+  padding: 0 !important;
+}
+
+/* 좌우 공간 확보용 가상요소(이전/다음이 없을 때도 균형 유지) */
+.navigation.pagination .nav-links::before,
+.navigation.pagination .nav-links::after{
+  content: "";
+  flex: 1 1 0;              /* 숫자 좌우에 동일한 가짜 공간 */
+}
+@media (max-width: 420px) {
+  .ast-pagination .prev.page-numbers, .ast-pagination .next.page-numbers {
+    width: 16% !important;
+  }
+}
+.ast-right-arrow, .ast-left-arrow {
+  display: none;
+}
