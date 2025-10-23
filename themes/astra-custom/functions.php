@@ -94,8 +94,8 @@ function parang_render_related_posts_custom()
     $total_cnt = absint(function_exists('astra_get_option') ? astra_get_option('related-posts-total-count', 2) : 2);
     $total_cnt = max(1, $total_cnt);
     $based_on  = function_exists('astra_get_option') ? astra_get_option('related-posts-based-on', 'categories') : 'categories';
-    $orderby   = function_exists('astra_get_option') ? astra_get_option('related-posts-orderby', 'date') : 'date';
-    $order     = function_exists('astra_get_option') ? astra_get_option('related-posts-order', 'DESC') : 'DESC';
+    $orderby   = "rand";
+    $order     = "DESC";
 
     // 기준 텀 수집
     $tax_key  = ('tags' === $based_on) ? 'tag__in' : 'category__in';
